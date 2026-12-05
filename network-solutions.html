@@ -20,14 +20,25 @@
                 <i class="fa-solid fa-shield-halved"></i>
                 <span>NIKHIL RAGHAV</span>
             </a>
+            <input type="checkbox" id="navToggle" class="nav-toggle-checkbox">
+            <label for="navToggle" class="nav-toggle-btn" aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </label>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="it-consulting.html">IT Consulting</a></li>
-                <li><a href="web-development.html">Web Dev</a></li>
-                <li><a href="system-administration.html">Sys Admin</a></li>
-                <li><a href="network-solutions.html" class="active">Networking</a></li>
-                <li><a href="tech-support.html">Tech Support</a></li>
-                <li><a href="#contact">Contact</a></li>
+                <li><a href="stats.html">Stats</a></li>
+                <li class="nav-dropdown">
+                    <a href="services.html" class="nav-dropdown-toggle active">Services <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="it-consulting.html"><i class="fa-solid fa-briefcase"></i> IT Consulting</a></li>
+                        <li><a href="web-development.html"><i class="fa-solid fa-code"></i> Web Development</a></li>
+                        <li><a href="system-administration.html"><i class="fa-solid fa-server"></i> System Admin</a></li>
+                        <li><a href="network-solutions.html" class="active"><i class="fa-solid fa-network-wired"></i> Network Solutions</a></li>
+                        <li><a href="tech-support.html"><i class="fa-solid fa-headset"></i> Tech Support</a></li>
+                    </ul>
+                </li>
+                <li><a href="terminal.html">CLI Terminal</a></li>
+                <li><a href="contact.html">Contact</a></li>
             </ul>
             <div class="status-pill">
                 <span class="pulse-dot"></span> CISCO CERTIFIED
@@ -144,7 +155,7 @@
         <div class="container-custom text-center">
             <h2 style="font-size: 2.5rem; margin-bottom: 15px;">Secure & Upgrade Your Network</h2>
             <p class="text-muted" style="max-width: 600px; margin: 0 auto 30px;">Get in touch with Cisco Certified Specialist Nikhil Raghav for network deployment or security evaluations.</p>
-            <a href="index.html#contact" class="btn-primary-custom"><i class="fa-solid fa-paper-plane"></i> Contact Nikhil Raghav</a>
+            <a href="contact.html" class="btn-primary-custom"><i class="fa-solid fa-paper-plane"></i> Contact Nikhil Raghav</a>
         </div>
     </section>
 

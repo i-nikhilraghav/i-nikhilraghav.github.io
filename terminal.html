@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLI Terminal Console - Nikhil Raghav</title>
+    <meta name="description" content="Interactive browser CLI terminal for Nikhil Raghav. Execute commands to inspect credentials, career experience, technical skills, services, and contact info.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <style>
+        .quick-cmd-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .quick-cmd-btn {
+            font-family: var(--font-mono);
+            font-size: 0.82rem;
+            padding: 7px 14px;
+            border-radius: 20px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-color);
+            color: var(--accent-cyan);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .quick-cmd-btn:hover {
+            border-color: var(--accent-orange);
+            color: var(--accent-orange);
+            background: rgba(255, 69, 0, 0.08);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fixed Header Navigation -->
+    <nav class="navbar-custom">
+        <div class="container">
+            <a href="index.html" class="brand-logo">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>NIKHIL RAGHAV</span>
+            </a>
+            <input type="checkbox" id="navToggle" class="nav-toggle-checkbox">
+            <label for="navToggle" class="nav-toggle-btn" aria-label="Toggle navigation menu">
+                <i class="fa-solid fa-bars"></i>
+            </label>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="stats.html">Stats</a></li>
+                <li class="nav-dropdown">
+                    <a href="services.html" class="nav-dropdown-toggle">Services <i class="fa-solid fa-chevron-down"></i></a>
+                    <ul class="nav-dropdown-menu">
+                        <li><a href="it-consulting.html"><i class="fa-solid fa-briefcase"></i> IT Consulting</a></li>
+                        <li><a href="web-development.html"><i class="fa-solid fa-code"></i> Web Development</a></li>
+                        <li><a href="system-administration.html"><i class="fa-solid fa-server"></i> System Admin</a></li>
+                        <li><a href="network-solutions.html"><i class="fa-solid fa-network-wired"></i> Network Solutions</a></li>
+                        <li><a href="tech-support.html"><i class="fa-solid fa-headset"></i> Tech Support</a></li>
+                    </ul>
+                </li>
+                <li><a href="terminal.html" class="active">CLI Terminal</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div class="status-pill">
+                <span class="pulse-dot"></span> SYSTEM OPERATIONAL
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Banner -->
+    <section class="page-banner">
+        <span class="category-badge"><i class="fa-solid fa-terminal"></i> Interactive Console</span>
+        <h1>CLI Terminal Widget</h1>
+        <p>Execute commands directly in your browser to inspect system credentials, career history, specialized services, and technical skills.</p>
+    </section>
+
+    <!-- Interactive CLI Console Section -->
+    <section id="terminal" class="section-padding" style="background: rgba(13, 13, 17, 0.8);">
+        <div class="container-custom">
+            <div class="quick-cmd-bar" aria-label="Quick CLI commands">
+                <button type="button" class="quick-cmd-btn" data-cmd="help">help</button>
+                <button type="button" class="quick-cmd-btn" data-cmd="whoami">whoami</button>
+                <button type="button" class="quick-cmd-btn" data-cmd="services">services</button>
+                <button type="button" class="quick-cmd-btn" data-cmd="experience">experience</button>
+                <button type="button" class="quick-cmd-btn" data-cmd="skills">skills</button>
+                <button type="button" class="quick-cmd-btn" data-cmd="certs">certs</button>
+                <button type="button" class="quick-cmd-btn" data-cmd="contact">contact</button>
+                <button type="button" class="quick-cmd-btn" data-cmd="clear">clear</button>
+            </div>
+
+            <div class="terminal-window" id="terminalWindow">
+                <div class="terminal-header">
+                    <div class="terminal-dots">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                    </div>
+                    <div class="terminal-title">nikhil-raghav@cyber-ops: ~</div>
+                    <div class="font-mono text-cyan" style="font-size: 0.78rem;">v3.0.0-release</div>
+                </div>
+                <div class="terminal-body" id="terminalBody">
+                    <div>SYSTEM OPERATIONAL (v3.0.0-release)</div>
+                    <div>Type '<span class="text-cyan">help</span>' to list available commands. Try '<span class="text-cyan">whoami</span>', '<span class="text-cyan">services</span>', '<span class="text-cyan">experience</span>', '<span class="text-cyan">skills</span>', '<span class="text-cyan">certs</span>', or '<span class="text-cyan">contact</span>'.</div>
+                </div>
+                <div class="terminal-input-row">
+                    <span class="terminal-prompt">nikhil@sec-ops:~$</span>
+                    <input type="text" id="terminalInput" class="terminal-input" placeholder="Type a command (e.g. help)..." autocomplete="off" autofocus>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container-custom">
+            <p style="margin-bottom: 8px;">© 2026 Nikhil Raghav — IT Support &amp; Cybersecurity Specialist</p>
+            <p class="text-muted" style="font-size: 0.82rem;"><a href="index.html">← Back to Home</a></p>
+        </div>
+    </footer>
+
+    <!-- Terminal CLI Script -->
+    <script>
+        const commands = {
+            'help': `Available Commands:
+  - whoami      : Display professional identity & overview
+  - services    : View 5 core IT & tech services
+  - experience  : Summary of 8+ years IT & network history
+  - skills      : List technical skills & defense capabilities
+  - certs       : View certifications & technical education
+  - contact     : Display direct contact details & location
+  - clear       : Clear terminal screen`,
+            'whoami': `NIKHIL RAGHAV
+Role: IT Support & Networking Specialist | Cybersecurity Analyst
+Location: Palam Colony, New Delhi, India
+Status: Available for Security, IT Infrastructure & Engineering roles`,
+            'services': `CORE SERVICES:
+  1. IT Consulting           [it-consulting.html]
+  2. Web Development         [web-development.html]
+  3. System Administration   [system-administration.html]
+  4. Network Solutions       [network-solutions.html]
+  5. Tech Support            [tech-support.html]`,
+            'experience': `WORK HISTORY SUMMARY:
+  1. Freelance IT Consultant - Shriraghav Tech (2025 - Present)
+  2. Senior IT Technician - R.K. Computer (2019-2022, 2023-2025)
+  3. Digital Marketing & IT Consultant (2022 - 2023)
+  4. Webmaster - Black Motion Studio (2022 - 2024)
+  5. Contract Field Services Engineer - Nykaa (2022)
+  6. Freelance SEO Specialist - Lapocare (#1 Organic Rank)
+  7. CCTV Technician (2018 - 2019)`,
+            'skills': `TECHNICAL SKILLS:
+  - Security & Defense: Ethical Hacking, Firewalls, MFA, CCTV Security
+  - Infrastructure: Active Directory, DNS, DHCP, GPOs, Windows Server
+  - Network Admin: LAN/WAN, Routers, Switches, VPN, Troubleshooting
+  - Scripting & Dev: Python Automation, HTML5/CSS3, Web Development`,
+            'certs': `CERTIFICATIONS:
+  - Junior Cybersecurity Analyst (Cisco Networking Academy)
+  - MCSA: Windows Server 2012 (Microsoft Cert # G202-9754)
+  - Master in Digital Marketing (DIDM)
+  - Google Certified (Google Ads & GA4)
+  - Jetking Certified Hardware & Networking Engineer (JCHNE+)`,
+            'contact': `CONTACT INFO:
+  Phone    : +91 8512832150
+  Email    : iamnikhilraghav@gmail.com
+  Location : Palam Colony, New Delhi - 110045, India`
+        };
+
+        const terminalInput = document.getElementById('terminalInput');
+        const terminalBody = document.getElementById('terminalBody');
+        const terminalWindow = document.getElementById('terminalWindow');
+
+        function runCommand(rawInput) {
+            const input = rawInput.trim().toLowerCase();
+            if (!input) return;
+
+            const promptLine = `<div><span class="terminal-prompt">nikhil@sec-ops:~$</span> ${input}</div>`;
+            terminalBody.insertAdjacentHTML('beforeend', promptLine);
+
+            if (input === 'clear') {
+                terminalBody.innerHTML = `<div>SYSTEM OPERATIONAL (v3.0.0-release)</div><div>Type '<span class="text-cyan">help</span>' to list available commands.</div>`;
+                return;
+            }
+
+            const response = commands[input] || `Command not recognized: '${input}'. Type '<span class="text-cyan">help</span>' for a list of valid commands.`;
+            terminalBody.insertAdjacentHTML('beforeend', `<div style="color: #c0c0c8; margin-bottom: 8px;">${response.replace(/\n/g, '<br>')}</div>`);
+            terminalBody.scrollTop = terminalBody.scrollHeight;
+        }
+
+        if (terminalInput) {
+            terminalInput.addEventListener('keypress', function (e) {
+                if (e.key === 'Enter') {
+                    const value = this.value;
+                    this.value = '';
+                    runCommand(value);
+                }
+            });
+        }
+
+        if (terminalWindow && terminalInput) {
+            terminalWindow.addEventListener('click', function () {
+                terminalInput.focus();
+            });
+        }
+
+        document.querySelectorAll('.quick-cmd-btn').forEach(btn => {
+            btn.addEventListener('click', function () {
+                runCommand(this.getAttribute('data-cmd'));
+                if (terminalInput) terminalInput.focus();
+            });
+        });
+    </script>
+
+</body>
+</html>
