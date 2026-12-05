@@ -1,13 +1,23 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#0b0b0d">
+    <link rel="icon" type="image/png" href="images/logo_transparent.png">
+    <link rel="shortcut icon" type="image/png" href="images/logo_transparent.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="images/apple-touch-icon.png">
+    <link rel="manifest" href="manifest.json">
+    <script src="js/pwa.js" defer></script>
     <title>Nikhil Raghav - IT Specialist & Cybersecurity Analyst</title>
-    <meta name="description" content="Nikhil Raghav - 8+ Years IT Support, System Administration, Network Solutions, Web Development, and IT Consulting in Delhi NCR, India.">
+    <meta name="description"
+        content="Nikhil Raghav - 8+ Years IT Support, System Administration, Network Solutions, Web Development, and IT Consulting in Delhi NCR, India.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap" rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Fira+Code:wght@400;600&display=swap"
+        rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="css/dark-theme.css">
     <style>
@@ -78,8 +88,8 @@
             object-fit: cover;
             object-position: top;
             filter: grayscale(90%) contrast(115%) brightness(95%);
-            mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%);
-            -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,1) 75%, rgba(0,0,0,0) 100%);
+            mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 0) 100%);
+            -webkit-mask-image: linear-gradient(to bottom, rgba(0, 0, 0, 1) 75%, rgba(0, 0, 0, 0) 100%);
             transition: filter 0.5s ease;
         }
 
@@ -138,11 +148,30 @@
         }
 
         /* 5 Specific Positions along Curved Path */
-        .nav-btn-it { top: 220px; right: 8%; }
-        .nav-btn-web { top: 370px; left: 6%; }
-        .nav-btn-sys { top: 520px; right: 6%; }
-        .nav-btn-net { top: 650px; left: 5%; }
-        .nav-btn-tech { top: 760px; right: 10%; }
+        .nav-btn-it {
+            top: 220px;
+            right: 8%;
+        }
+
+        .nav-btn-web {
+            top: 370px;
+            left: 6%;
+        }
+
+        .nav-btn-sys {
+            top: 520px;
+            right: 6%;
+        }
+
+        .nav-btn-net {
+            top: 650px;
+            left: 5%;
+        }
+
+        .nav-btn-tech {
+            top: 760px;
+            right: 10%;
+        }
 
         /* Name Below Portrait */
         .hero-title-container {
@@ -215,29 +244,90 @@
 
         /* Responsive Breakpoints */
         @media (max-width: 900px) {
-            .hero-page-main { padding-top: 90px; }
-            .hero-viewport { min-height: 980px; }
-            .top-greeting { font-size: 4rem; }
-            .hero-title-sub { font-size: 2.8rem; }
-            .hero-title-main { font-size: 4.2rem; }
-            .nav-button-pill { padding: 9px 18px; font-size: 0.85rem; }
-            .nav-btn-it { top: 190px; right: 4%; }
-            .nav-btn-web { top: 330px; left: 3%; }
-            .nav-btn-sys { top: 470px; right: 3%; }
-            .nav-btn-net { top: 600px; left: 3%; }
-            .nav-btn-tech { top: 710px; right: 4%; }
-            .hero-title-container { bottom: 120px; left: 5%; }
-            .cta-container { bottom: 40px; right: auto; left: 5%; text-align: left; }
+            .hero-page-main {
+                padding-top: 90px;
+            }
+
+            .hero-viewport {
+                min-height: 980px;
+            }
+
+            .top-greeting {
+                font-size: 4rem;
+            }
+
+            .hero-title-sub {
+                font-size: 2.8rem;
+            }
+
+            .hero-title-main {
+                font-size: 4.2rem;
+            }
+
+            .nav-button-pill {
+                padding: 9px 18px;
+                font-size: 0.85rem;
+            }
+
+            .nav-btn-it {
+                top: 190px;
+                right: 4%;
+            }
+
+            .nav-btn-web {
+                top: 330px;
+                left: 3%;
+            }
+
+            .nav-btn-sys {
+                top: 470px;
+                right: 3%;
+            }
+
+            .nav-btn-net {
+                top: 600px;
+                left: 3%;
+            }
+
+            .nav-btn-tech {
+                top: 710px;
+                right: 4%;
+            }
+
+            .hero-title-container {
+                bottom: 120px;
+                left: 5%;
+            }
+
+            .cta-container {
+                bottom: 40px;
+                right: auto;
+                left: 5%;
+                text-align: left;
+            }
         }
 
         @media (max-width: 600px) {
-            .top-greeting { font-size: 3rem; }
-            .hero-title-sub { font-size: 2rem; }
-            .hero-title-main { font-size: 3rem; }
-            .nav-button-pill { padding: 8px 14px; font-size: 0.78rem; }
+            .top-greeting {
+                font-size: 3rem;
+            }
+
+            .hero-title-sub {
+                font-size: 2rem;
+            }
+
+            .hero-title-main {
+                font-size: 3rem;
+            }
+
+            .nav-button-pill {
+                padding: 8px 14px;
+                font-size: 0.78rem;
+            }
         }
     </style>
 </head>
+
 <body>
 
     <!-- Fixed Header Navigation -->
@@ -255,12 +345,15 @@
                 <li><a href="index.html" class="active">Home</a></li>
                 <li><a href="stats.html">Stats</a></li>
                 <li class="nav-dropdown">
-                    <a href="services.html" class="nav-dropdown-toggle">Services <i class="fa-solid fa-chevron-down"></i></a>
+                    <a href="services.html" class="nav-dropdown-toggle">Services <i
+                            class="fa-solid fa-chevron-down"></i></a>
                     <ul class="nav-dropdown-menu">
                         <li><a href="it-consulting.html"><i class="fa-solid fa-briefcase"></i> IT Consulting</a></li>
                         <li><a href="web-development.html"><i class="fa-solid fa-code"></i> Web Development</a></li>
-                        <li><a href="system-administration.html"><i class="fa-solid fa-server"></i> System Admin</a></li>
-                        <li><a href="network-solutions.html"><i class="fa-solid fa-network-wired"></i> Network Solutions</a></li>
+                        <li><a href="system-administration.html"><i class="fa-solid fa-server"></i> System Admin</a>
+                        </li>
+                        <li><a href="network-solutions.html"><i class="fa-solid fa-network-wired"></i> Network
+                                Solutions</a></li>
                         <li><a href="tech-support.html"><i class="fa-solid fa-headset"></i> Tech Support</a></li>
                     </ul>
                 </li>
@@ -295,13 +388,8 @@
                     C 460 658, 340 698, 240 718
                     C 175 732, 115 730, 100 745
                     C 88 758, 98 774, 120 780
-                    C 155 790, 195 778, 220 785"
-                    stroke="rgba(255,255,255,0.4)"
-                    stroke-width="2.5"
-                    stroke-dasharray="6 6"
-                    stroke-linecap="round"
-                    fill="none"
-                />
+                    C 155 790, 195 778, 220 785" stroke="rgba(255,255,255,0.4)" stroke-width="2.5"
+                    stroke-dasharray="6 6" stroke-linecap="round" fill="none" />
                 <!-- Arrowhead at bottom path -->
                 <polygon points="215,797 220,782 225,797" fill="rgba(255,255,255,0.6)" />
             </svg>
@@ -311,7 +399,8 @@
 
             <!-- Center Photo Wrapper -->
             <div class="portrait-wrapper">
-                <img class="portrait-img" src="images/nikhil_raghav.png" alt="Nikhil Raghav Photo" onerror="this.src='images/nikhil_raghav.jpg'">
+                <img class="portrait-img" src="images/nikhil_raghav.png" alt="Nikhil Raghav Photo"
+                    onerror="this.src='images/nikhil_raghav.jpg'">
             </div>
 
             <!-- 5 Navigation Buttons along the curved guide path (replacing dots) -->
@@ -353,4 +442,5 @@
     </main>
 
 </body>
+
 </html>
