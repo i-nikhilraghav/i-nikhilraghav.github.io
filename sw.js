@@ -1,4 +1,10 @@
-const CACHE_NAME = 'nikhil-raghav-pwa-v1';
+const CACHE_NAME = 'nikhil-raghav-pwa-v2';
+
+const CDN_HOSTS = new Set([
+  'fonts.googleapis.com',
+  'fonts.gstatic.com',
+  'cdnjs.cloudflare.com'
+]);
 
 const PRECACHE_URLS = [
   './',
@@ -50,10 +56,13 @@ self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const requestUrl = new URL(event.request.url);
-  if (requestUrl.origin !== self.location.origin) return;
+  const isSameOrigin = requestUrl.origin === self.location.origin;
+  const isAllowedCdn = CDN_HOSTS.has(requestUrl.hostname);
+
+  if (!isSameOrigin && !isAllowedCdn) return;
 
   // Network-first for HTML page navigations, with cache fallback for offline support
-  if (event.request.mode === 'navigate') {
+  if (isSameOrigin && event.request.mode === 'navigate') {
     event.respondWith(
       fetch(event.request)
         .then((response) => {
@@ -64,25 +73,27 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() =>
-          caches.match(event.request).then((cached) => cached || caches.match('./index.html'))
+          caches.match(event.request, { ignoreSearch: true })
+            .then((cached) => cached || caches.match('./index.html'))
         )
     );
     return;
   }
 
-  // Cache-first for static assets, updating cache in the background when fetched
+  // Stale-while-revalidate for static assets and allowed font/icon CDNs
   event.respondWith(
     caches.match(event.request).then((cachedResponse) => {
-      if (cachedResponse) {
-        return cachedResponse;
-      }
-      return fetch(event.request).then((networkResponse) => {
-        if (networkResponse && networkResponse.ok) {
-          const copy = networkResponse.clone();
-          caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
-        }
-        return networkResponse;
-      });
+      const networkFetch = fetch(event.request)
+        .then((networkResponse) => {
+          if (networkResponse && (networkResponse.ok || networkResponse.type === 'opaque')) {
+            const copy = networkResponse.clone();
+            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+          }
+          return networkResponse;
+        })
+        .catch(() => cachedResponse || Response.error());
+
+      return cachedResponse || networkFetch;
     })
   );
 });
