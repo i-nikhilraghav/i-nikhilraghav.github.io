@@ -1,4 +1,4 @@
-const CACHE_NAME = 'nikhil-raghav-pwa-v2';
+const CACHE_NAME = 'nikhil-raghav-pwa-v3';
 
 const CDN_HOSTS = new Set([
   'fonts.googleapis.com',
@@ -27,7 +27,10 @@ const PRECACHE_URLS = [
   './images/icon-192.png',
   './images/icon-512.png',
   './images/icon-512-maskable.png',
-  './images/apple-touch-icon.png'
+  './images/apple-touch-icon.png',
+  './images/shortcut-terminal.png',
+  './images/shortcut-services.png',
+  './images/shortcut-contact.png'
 ];
 
 self.addEventListener('install', (event) => {
